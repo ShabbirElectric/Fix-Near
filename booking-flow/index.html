@@ -1,0 +1,456 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FixNear — Step-by-Step Booking Flow</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'royal-blue': '#FF4D6D',
+        'sky-blue': '#FFB3C1',
+        'accent-yellow': '#FFB3C1',
+        'primary': '#FF4D6D',
+        'on-primary': '#2B020E',
+        'primary-container': '#800F2F',
+        'on-primary-container': '#FFE5EC',
+        'secondary': '#FFB3C1',
+        'on-secondary': '#3D0514',
+        'secondary-container': '#7A1833',
+        'on-secondary-container': '#FFE5EC',
+        'tertiary': '#FFB3C1',
+        'on-tertiary': '#3D0514',
+        'tertiary-container': '#7A1833',
+        'on-tertiary-container': '#FFE5EC',
+        'background': '#590D22',
+        'on-background': '#FFF0F3',
+        'surface': '#6E132C',
+        'on-surface': '#FFF0F3',
+        'surface-container-lowest': '#47081A',
+        'surface-container-low': '#641027',
+        'surface-container': '#7A1833',
+        'surface-container-high': '#8F203E',
+        'on-surface-variant': '#FFD6DF',
+        'outline': '#FFB3C1',
+        'outline-variant': '#8F203E',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'success-container': '#14532D',
+        'on-success-container': '#DCFCE7',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'warning-container': '#78350F',
+        'on-warning-container': '#FEF3C7',
+        'error': '#FCA5A5',
+        'on-error': '#450A0A',
+        'error-container': '#7F1D1D',
+        'on-error-container': '#FEE2E2',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Focused Task Flow Header -->
+    <header class="sticky top-0 z-40 bg-background border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <a href="/technician-profile/" class="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-surface border border-outline-variant font-label text-label-md text-on-surface hover:bg-surface-container">
+            <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">arrow_back</span>
+            <span>Back</span>
+          </a>
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home_repair_service</span>
+            </span>
+            <span class="font-headline text-title-lg text-on-background">FixNear Checkout</span>
+          </div>
+        </div>
+
+        <span id="step-badge" class="px-3.5 py-1.5 rounded-full bg-surface border border-outline-variant font-label text-label-md text-secondary tabular-nums">Step 1 of 7</span>
+      </div>
+    </header>
+
+    <main class="flex-1 bg-surface py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+
+        <!-- 7-Step Progress Bar -->
+        <nav aria-label="Booking progress" class="bg-background border border-outline-variant rounded-lg p-4 overflow-x-auto">
+          <ol class="grid grid-cols-7 gap-2 min-w-[680px]">
+            <li><button type="button" data-step-jump="1" class="step-pill w-full text-left px-3 py-2 rounded bg-primary text-on-primary font-label text-label-sm">1. Service</button></li>
+            <li><button type="button" data-step-jump="2" class="step-pill w-full text-left px-3 py-2 rounded bg-surface text-on-surface-variant font-label text-label-sm">2. Technician</button></li>
+            <li><button type="button" data-step-jump="3" class="step-pill w-full text-left px-3 py-2 rounded bg-surface text-on-surface-variant font-label text-label-sm">3. Address</button></li>
+            <li><button type="button" data-step-jump="4" class="step-pill w-full text-left px-3 py-2 rounded bg-surface text-on-surface-variant font-label text-label-sm">4. Date &amp; Time</button></li>
+            <li><button type="button" data-step-jump="5" class="step-pill w-full text-left px-3 py-2 rounded bg-surface text-on-surface-variant font-label text-label-sm">5. Review</button></li>
+            <li><button type="button" data-step-jump="6" class="step-pill w-full text-left px-3 py-2 rounded bg-surface text-on-surface-variant font-label text-label-sm">6. Payment</button></li>
+            <li><button type="button" data-step-jump="7" class="step-pill w-full text-left px-3 py-2 rounded bg-surface text-on-surface-variant font-label text-label-sm">7. Confirmed</button></li>
+          </ol>
+        </nav>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- Left: Active Step Panel -->
+          <div class="lg:col-span-8 bg-background border border-outline-variant rounded-lg p-6 md:p-8 flex flex-col gap-6">
+
+            <!-- Step 1: Select Service -->
+            <section id="step-1" class="step-panel flex flex-col gap-5">
+              <div class="flex flex-col gap-1">
+                <h1 class="font-headline text-headline-md text-on-background">Select service</h1>
+                <p class="font-body text-body-md text-on-surface-variant">Choose the exact repair or installation you need.</p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="p-4 rounded-md bg-surface border-2 border-primary cursor-pointer flex items-start justify-between gap-3">
+                  <div class="flex items-start gap-3">
+                    <input type="radio" name="service" value="Electrical Inspection &amp; MCB Repair" data-price="249" checked class="mt-1 text-primary focus:ring-0">
+                    <div class="flex flex-col gap-0.5">
+                      <span class="font-title text-title-md text-on-surface">MCB &amp; Wiring Repair</span>
+                      <span class="font-body text-body-sm text-on-surface-variant">45 mins • 90-day warranty</span>
+                    </div>
+                  </div>
+                  <span class="font-label text-label-lg text-secondary tabular-nums">₹249</span>
+                </label>
+
+                <label class="p-4 rounded-md bg-surface border border-outline-variant cursor-pointer flex items-start justify-between gap-3">
+                  <div class="flex items-start gap-3">
+                    <input type="radio" name="service" value="Split AC Foam-Jet Servicing" data-price="499" class="mt-1 text-primary focus:ring-0">
+                    <div class="flex flex-col gap-0.5">
+                      <span class="font-title text-title-md text-on-surface">Split AC Servicing</span>
+                      <span class="font-body text-body-sm text-on-surface-variant">60 mins • Coil &amp; filter wash</span>
+                    </div>
+                  </div>
+                  <span class="font-label text-label-lg text-secondary tabular-nums">₹499</span>
+                </label>
+
+                <label class="p-4 rounded-md bg-surface border border-outline-variant cursor-pointer flex items-start justify-between gap-3">
+                  <div class="flex items-start gap-3">
+                    <input type="radio" name="service" value="Tap &amp; Mixer Leak Fix" data-price="249" class="mt-1 text-primary focus:ring-0">
+                    <div class="flex flex-col gap-0.5">
+                      <span class="font-title text-title-md text-on-surface">Tap &amp; Mixer Leak Fix</span>
+                      <span class="font-body text-body-sm text-on-surface-variant">30 mins • Gasket &amp; cartridge</span>
+                    </div>
+                  </div>
+                  <span class="font-label text-label-lg text-secondary tabular-nums">₹249</span>
+                </label>
+
+                <label class="p-4 rounded-md bg-surface border border-outline-variant cursor-pointer flex items-start justify-between gap-3">
+                  <div class="flex items-start gap-3">
+                    <input type="radio" name="service" value="Washing Machine Checkup" data-price="349" class="mt-1 text-primary focus:ring-0">
+                    <div class="flex flex-col gap-0.5">
+                      <span class="font-title text-title-md text-on-surface">Washing Machine Check</span>
+                      <span class="font-body text-body-sm text-on-surface-variant">45 mins • Front/top load</span>
+                    </div>
+                  </div>
+                  <span class="font-label text-label-lg text-secondary tabular-nums">₹349</span>
+                </label>
+              </div>
+            </section>
+
+            <!-- Step 2: Select Technician -->
+            <section id="step-2" class="step-panel hidden flex-col gap-5">
+              <div class="flex flex-col gap-1">
+                <h2 class="font-headline text-headline-md text-on-background">Select verified technician</h2>
+                <p class="font-body text-body-md text-on-surface-variant">Pick a specialist near your locality.</p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="p-4 rounded-md bg-surface border-2 border-primary cursor-pointer flex items-center gap-3.5">
+                  <input type="radio" name="technician" value="Rajesh Kulkarni" checked class="text-primary focus:ring-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAa0_0NE0yH1Lpcd6KCVzfhmGcKfgkIZ0Ccmdd1KDWerQhRAb7NtMWLRNyU0fohkbIa_rEFJhulvcmvJkL6hAFEysswHTJOrdI3No4gxHL-PL_Fm9keaUkUb-348dggaLSnE3MA5B8E5uIWaoUXpW42p-rtdirCSzNyD9vg-KwGFFOGBxpTguM-hFenosKzWsNlTys2ZzC8Lw22mBWATJ0YvjFn_dmZW44QLx1PeQdZI1TFIMd0" alt="Rajesh Kulkarni" class="w-12 h-12 rounded-full object-cover shrink-0">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-on-surface">Rajesh Kulkarni</span>
+                    <span class="font-body text-body-sm text-on-surface-variant tabular-nums">4.9 ★ • 412 jobs • Andheri West</span>
+                  </div>
+                </label>
+
+                <label class="p-4 rounded-md bg-surface border border-outline-variant cursor-pointer flex items-center gap-3.5">
+                  <input type="radio" name="technician" value="Mahesh Patil" class="text-primary focus:ring-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCO6QOLZCWbxN-hUfDhf-huCjzoH8kLGdrYxqc7zSwGPyEdV7EUaGb8eCTGaqvfyceKGXOhI6vK3Fq8JbMzc8-t-iKSUSDaBnxShZZMbpT4a-Dhd3PpV4fnAi_fqIjSdayzKo8zajckkgqzZzDTh0f7Ramki-DHrBiZUHre3Gk-oKtUK9-yq_7iAZ_VA9K2hA7SGAx2U9v5SMjU5l3bhtYK9KsSE8057aX7_DBUI0m2MQh_4HDB" alt="Mahesh Patil" class="w-12 h-12 rounded-full object-cover shrink-0">
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-md text-on-surface">Mahesh Patil</span>
+                    <span class="font-body text-body-sm text-on-surface-variant tabular-nums">4.9 ★ • 365 jobs • Lower Parel</span>
+                  </div>
+                </label>
+              </div>
+            </section>
+
+            <!-- Step 3: Select Address -->
+            <section id="step-3" class="step-panel hidden flex-col gap-5">
+              <div class="flex flex-col gap-1">
+                <h2 class="font-headline text-headline-md text-on-background">Select service address</h2>
+                <p class="font-body text-body-md text-on-surface-variant">Available across Mumbai and 20+ Indian cities.</p>
+              </div>
+              <div class="flex flex-col gap-3">
+                <label class="p-4 rounded-md bg-surface border-2 border-primary cursor-pointer flex items-start gap-3">
+                  <input type="radio" name="address" value="Flat 704, Sea Breeze Towers, Lokhandwala, Andheri West, Mumbai 400053" checked class="mt-1 text-primary focus:ring-0">
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-title text-title-md text-on-surface">Home — Andheri West, Mumbai</span>
+                    <span class="font-body text-body-sm text-on-surface-variant">Flat 704, Sea Breeze Towers, Lokhandwala, Mumbai 400053</span>
+                  </div>
+                </label>
+                <label class="p-4 rounded-md bg-surface border border-outline-variant cursor-pointer flex items-start gap-3">
+                  <input type="radio" name="address" value="Office 302, Hiranandani Gardens, Powai, Mumbai 400076" class="mt-1 text-primary focus:ring-0">
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-title text-title-md text-on-surface">Work — Powai, Mumbai</span>
+                    <span class="font-body text-body-sm text-on-surface-variant">Office 302, Hiranandani Gardens, Powai, Mumbai 400076</span>
+                  </div>
+                </label>
+              </div>
+            </section>
+
+            <!-- Step 4: Select Date & Time -->
+            <section id="step-4" class="step-panel hidden flex-col gap-5">
+              <div class="flex flex-col gap-1">
+                <h2 class="font-headline text-headline-md text-on-background">Select date &amp; arrival slot</h2>
+                <p class="font-body text-body-md text-on-surface-variant">Technicians arrive within the chosen 1-hour window.</p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <label class="p-3.5 rounded-md bg-surface border-2 border-primary cursor-pointer text-center">
+                  <input type="radio" name="slot" value="Today, 2:00 PM – 3:00 PM" checked class="sr-only">
+                  <span class="block font-title text-title-md text-on-surface">Today</span>
+                  <span class="block font-body text-body-sm text-secondary">2:00 PM – 3:00 PM</span>
+                </label>
+                <label class="p-3.5 rounded-md bg-surface border border-outline-variant cursor-pointer text-center">
+                  <input type="radio" name="slot" value="Today, 5:00 PM – 6:00 PM" class="sr-only">
+                  <span class="block font-title text-title-md text-on-surface">Today</span>
+                  <span class="block font-body text-body-sm text-on-surface-variant">5:00 PM – 6:00 PM</span>
+                </label>
+                <label class="p-3.5 rounded-md bg-surface border border-outline-variant cursor-pointer text-center">
+                  <input type="radio" name="slot" value="Tomorrow, 10:00 AM – 11:00 AM" class="sr-only">
+                  <span class="block font-title text-title-md text-on-surface">Tomorrow</span>
+                  <span class="block font-body text-body-sm text-on-surface-variant">10:00 AM – 11:00 AM</span>
+                </label>
+              </div>
+            </section>
+
+            <!-- Step 5: Review Booking -->
+            <section id="step-5" class="step-panel hidden flex-col gap-5">
+              <div class="flex flex-col gap-1">
+                <h2 class="font-headline text-headline-md text-on-background">Review your booking</h2>
+                <p class="font-body text-body-md text-on-surface-variant">Verify your service, technician, address, and slot before payment.</p>
+              </div>
+              <div class="bg-surface border border-outline-variant rounded-md p-5 flex flex-col gap-3">
+                <div class="flex justify-between gap-4"><span class="font-body text-body-sm text-on-surface-variant">Service</span><span id="rev-service" class="font-label text-label-lg text-on-surface">MCB &amp; Wiring Repair</span></div>
+                <div class="flex justify-between gap-4"><span class="font-body text-body-sm text-on-surface-variant">Technician</span><span id="rev-tech" class="font-label text-label-lg text-on-surface">Rajesh Kulkarni</span></div>
+                <div class="flex justify-between gap-4"><span class="font-body text-body-sm text-on-surface-variant">Address</span><span id="rev-addr" class="font-label text-label-md text-on-surface text-right">Andheri West, Mumbai</span></div>
+                <div class="flex justify-between gap-4"><span class="font-body text-body-sm text-on-surface-variant">Time Slot</span><span id="rev-slot" class="font-label text-label-lg text-secondary">Today, 2:00 PM – 3:00 PM</span></div>
+              </div>
+            </section>
+
+            <!-- Step 6: Choose Payment Method -->
+            <section id="step-6" class="step-panel hidden flex-col gap-5">
+              <div class="flex flex-col gap-1">
+                <h2 class="font-headline text-headline-md text-on-background">Choose payment method</h2>
+                <p class="font-body text-body-md text-on-surface-variant">All transactions are in Indian Rupees (₹).</p>
+              </div>
+              <div class="flex flex-col gap-3">
+                <label class="p-4 rounded-md bg-surface border-2 border-primary cursor-pointer flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <input type="radio" name="payment" value="Online Payment (UPI / Card)" checked class="text-primary focus:ring-0">
+                    <span class="material-symbols-outlined text-secondary text-title-lg" aria-hidden="true">qr_code_2</span>
+                    <div class="flex flex-col">
+                      <span class="font-title text-title-md text-on-surface">Online Payment</span>
+                      <span class="font-body text-body-sm text-on-surface-variant">UPI (GPay, PhonePe, Paytm), Credit/Debit Card, Net Banking</span>
+                    </div>
+                  </div>
+                </label>
+
+                <label class="p-4 rounded-md bg-surface border border-outline-variant cursor-pointer flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <input type="radio" name="payment" value="Cash Payment after service" class="text-primary focus:ring-0">
+                    <span class="material-symbols-outlined text-secondary text-title-lg" aria-hidden="true">payments</span>
+                    <div class="flex flex-col">
+                      <span class="font-title text-title-md text-on-surface">Cash Payment</span>
+                      <span class="font-body text-body-sm text-on-surface-variant">Pay cash directly to the technician after inspection</span>
+                    </div>
+                  </div>
+                </label>
+              </div>
+            </section>
+
+            <!-- Step 7: Booking Confirmation -->
+            <section id="step-7" class="step-panel hidden flex-col items-center text-center gap-5 py-4">
+              <div class="w-16 h-16 rounded-full bg-success-container text-on-success-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <h2 class="font-headline text-headline-md text-on-background">Booking Confirmed!</h2>
+                <p class="font-body text-body-md text-on-surface-variant">Booking ID <span class="font-label text-label-lg text-secondary tabular-nums">#FN-84920</span> • Rajesh Kulkarni will arrive Today, 2:00 PM – 3:00 PM.</p>
+              </div>
+              <a href="/" class="px-6 py-3 rounded bg-primary text-on-primary font-label text-label-lg">Back to Home</a>
+            </section>
+
+            <!-- Step Navigation Buttons -->
+            <div id="step-controls" class="flex items-center justify-between gap-4 pt-4 border-t border-outline-variant">
+              <button id="btn-prev" type="button" disabled class="px-5 py-2.5 rounded bg-surface border border-outline-variant font-label text-label-lg text-on-surface disabled:bg-surface-container-lowest disabled:text-on-surface-variant disabled:cursor-not-allowed">
+                Previous
+              </button>
+              <button id="btn-next" type="button" class="px-6 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg shadow-sm hover:opacity-95">
+                Continue to Technician
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Order Summary in ₹ -->
+          <aside class="lg:col-span-4 bg-background border border-outline-variant rounded-lg p-6 flex flex-col gap-5 sticky top-28">
+            <h2 class="font-title text-title-lg text-on-background pb-3 border-b border-outline-variant">Booking Summary</h2>
+            <div class="flex flex-col gap-3">
+              <div class="flex justify-between gap-2">
+                <span id="sum-service" class="font-body text-body-md text-on-surface">MCB &amp; Wiring Repair</span>
+                <span id="sum-base" class="font-label text-label-lg text-on-surface tabular-nums">₹249</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="font-body text-body-sm text-on-surface-variant">FixNear Safety &amp; Warranty Fee</span>
+                <span class="font-label text-label-md text-on-surface tabular-nums">₹29</span>
+              </div>
+              <div class="flex justify-between gap-2 pt-3 border-t border-outline-variant">
+                <span class="font-title text-title-md text-on-background">Total Payable</span>
+                <span id="sum-total" class="font-headline text-headline-md text-secondary tabular-nums">₹278</span>
+              </div>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">Includes 90-day FixNear workmanship warranty &amp; free cancellation up to 2 hours prior.</p>
+          </aside>
+
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      let step = 1;
+      const nextLabels = {
+        1: 'Continue to Technician',
+        2: 'Continue to Address',
+        3: 'Continue to Date & Time',
+        4: 'Review Booking',
+        5: 'Choose Payment',
+        6: 'Confirm Booking'
+      };
+
+      const panels = document.querySelectorAll('.step-panel');
+      const pills = document.querySelectorAll('.step-pill');
+      const stepBadge = document.getElementById('step-badge');
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const controls = document.getElementById('step-controls');
+
+      function updateSummary() {
+        const svc = document.querySelector('input[name="service"]:checked');
+        const tech = document.querySelector('input[name="technician"]:checked');
+        const addr = document.querySelector('input[name="address"]:checked');
+        const slot = document.querySelector('input[name="slot"]:checked');
+        if (svc) {
+          const base = parseInt(svc.dataset.price, 10);
+          document.getElementById('sum-service').textContent = svc.value;
+          document.getElementById('sum-base').textContent = '₹' + base;
+          document.getElementById('sum-total').textContent = '₹' + (base + 29);
+          document.getElementById('rev-service').textContent = svc.value;
+        }
+        if (tech) document.getElementById('rev-tech').textContent = tech.value;
+        if (addr) document.getElementById('rev-addr').textContent = addr.value;
+        if (slot) document.getElementById('rev-slot').textContent = slot.value;
+      }
+
+      function renderStep() {
+        panels.forEach((p, idx) => {
+          const isActive = idx + 1 === step;
+          p.classList.toggle('hidden', !isActive);
+          p.classList.toggle('flex', isActive);
+        });
+
+        pills.forEach((pill, idx) => {
+          const s = idx + 1;
+          if (s === step) {
+            pill.className = 'step-pill w-full text-left px-3 py-2 rounded bg-primary text-on-primary font-label text-label-sm';
+          } else if (s < step) {
+            pill.className = 'step-pill w-full text-left px-3 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-sm';
+          } else {
+            pill.className = 'step-pill w-full text-left px-3 py-2 rounded bg-surface text-on-surface-variant font-label text-label-sm';
+          }
+        });
+
+        stepBadge.textContent = `Step ${step} of 7`;
+        btnPrev.disabled = step === 1;
+        controls.classList.toggle('hidden', step === 7);
+        if (nextLabels[step]) btnNext.textContent = nextLabels[step];
+        updateSummary();
+      }
+
+      btnNext.addEventListener('click', () => { if (step < 7) { step += 1; renderStep(); } });
+      btnPrev.addEventListener('click', () => { if (step > 1) { step -= 1; renderStep(); } });
+      pills.forEach((p) => p.addEventListener('click', () => {
+        step = parseInt(p.dataset.stepJump, 10);
+        renderStep();
+      }));
+      document.querySelectorAll('input[type="radio"]').forEach((r) => r.addEventListener('change', updateSummary));
+
+      renderStep();
+    })();
+  </script>
+
+
+</body></html>

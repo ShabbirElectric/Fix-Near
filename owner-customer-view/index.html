@@ -1,0 +1,512 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FixNear — Owner &amp; Customer View Control</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'royal-blue': '#FF4D6D',
+        'sky-blue': '#FFB3C1',
+        'accent-yellow': '#FFB3C1',
+        'primary': '#FF4D6D',
+        'on-primary': '#2B020E',
+        'primary-container': '#800F2F',
+        'on-primary-container': '#FFE5EC',
+        'secondary': '#FFB3C1',
+        'on-secondary': '#3D0514',
+        'secondary-container': '#7A1833',
+        'on-secondary-container': '#FFE5EC',
+        'tertiary': '#FFB3C1',
+        'on-tertiary': '#3D0514',
+        'tertiary-container': '#7A1833',
+        'on-tertiary-container': '#FFE5EC',
+        'background': '#590D22',
+        'on-background': '#FFF0F3',
+        'surface': '#6E132C',
+        'on-surface': '#FFF0F3',
+        'surface-container-lowest': '#47081A',
+        'surface-container-low': '#641027',
+        'surface-container': '#7A1833',
+        'surface-container-high': '#8F203E',
+        'on-surface-variant': '#FFD6DF',
+        'outline': '#FFB3C1',
+        'outline-variant': '#8F203E',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'success-container': '#14532D',
+        'on-success-container': '#DCFCE7',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'warning-container': '#78350F',
+        'on-warning-container': '#FEF3C7',
+        'error': '#FCA5A5',
+        'on-error': '#450A0A',
+        'error-container': '#7F1D1D',
+        'on-error-container': '#FEE2E2',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Role Switcher Bar (Owner vs Customer) -->
+    <div class="bg-surface-container border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-secondary text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">admin_panel_settings</span>
+          <span id="role-status-text" class="font-label text-label-lg text-on-surface">User 1: Owner Mode — Click any name or ₹ amount to edit, and toggle what Customers see</span>
+        </div>
+
+        <div class="flex items-center gap-2 bg-background p-1 rounded border border-outline-variant shrink-0" role="group" aria-label="Switch user role">
+          <button id="btn-role-owner" type="button" class="px-3.5 py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">
+            User 1: Owner
+          </button>
+          <button id="btn-role-customer" type="button" class="px-3.5 py-1.5 rounded-sm text-on-surface-variant hover:bg-surface font-label text-label-md transition-colors duration-state-change">
+            User 2: Customer
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Owner Visibility Controls (Hidden in Customer Mode) -->
+    <section id="owner-controls-bar" class="bg-primary-container border-b border-outline-variant py-4">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-on-primary-container text-title-md" aria-hidden="true">visibility</span>
+            <h2 class="font-title text-title-md text-on-primary-container">Customer Visibility Controls (Owner Only)</h2>
+          </div>
+          <span class="font-body text-body-sm text-on-primary-container">Uncheck any section or card to hide it from User 2: Customer</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <label class="inline-flex items-center gap-2 bg-background px-3 py-1.5 rounded border border-outline-variant cursor-pointer">
+            <input type="checkbox" class="section-toggle rounded text-secondary focus:ring-0" data-target="sec-metrics" checked>
+            <span class="font-label text-label-md text-on-surface">Trust Metrics</span>
+          </label>
+          <label class="inline-flex items-center gap-2 bg-background px-3 py-1.5 rounded border border-outline-variant cursor-pointer">
+            <input type="checkbox" class="section-toggle rounded text-secondary focus:ring-0" data-target="sec-categories" checked>
+            <span class="font-label text-label-md text-on-surface">Service Categories</span>
+          </label>
+          <label class="inline-flex items-center gap-2 bg-background px-3 py-1.5 rounded border border-outline-variant cursor-pointer">
+            <input type="checkbox" class="section-toggle rounded text-secondary focus:ring-0" data-target="sec-technicians" checked>
+            <span class="font-label text-label-md text-on-surface">Featured Technicians</span>
+          </label>
+          <label class="inline-flex items-center gap-2 bg-background px-3 py-1.5 rounded border border-outline-variant cursor-pointer">
+            <input type="checkbox" id="toggle-prices" class="rounded text-secondary focus:ring-0" checked>
+            <span class="font-label text-label-md text-on-surface">Show ₹ Prices</span>
+          </label>
+          <label class="inline-flex items-center gap-2 bg-background px-3 py-1.5 rounded border border-outline-variant cursor-pointer">
+            <input type="checkbox" class="section-toggle rounded text-secondary focus:ring-0" data-target="sec-reviews" checked>
+            <span class="font-label text-label-md text-on-surface">Customer Reviews</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Storefront Header -->
+    <header class="bg-background border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-6">
+          <a href="/" class="flex items-center gap-2.5 shrink-0">
+            <span class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shadow-sm">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home_repair_service</span>
+            </span>
+            <span class="editable-text font-headline text-title-lg text-on-background tracking-tight">FixNear</span>
+          </a>
+
+          <div class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded bg-surface border border-outline-variant text-on-surface">
+            <span class="material-symbols-outlined text-secondary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+            <span class="editable-text font-label text-label-lg text-on-surface">Mumbai &amp; All India</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="/service-categories/" class="hidden md:inline-block font-label text-label-lg text-on-surface-variant hover:text-primary px-3 py-2">Services</a>
+          <a href="/technician-listing/" class="hidden md:inline-block font-label text-label-lg text-on-surface-variant hover:text-primary px-3 py-2">Technicians</a>
+          <button type="button" class="inline-flex items-center justify-center px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg shadow-sm">
+            <span class="editable-text">Book Now</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 bg-surface">
+
+      <!-- Hero & Trust Metrics -->
+      <section class="bg-background py-12 border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-6">
+          <div class="flex flex-col gap-3 max-w-2xl">
+            <h1 class="editable-text font-display text-display-lg-mobile md:text-display-lg text-on-background">Home services, made simple.</h1>
+            <p class="editable-text font-body text-body-lg text-on-surface-variant">Book trusted professionals for every corner of your home in Mumbai.</p>
+          </div>
+
+          <div id="sec-metrics" class="controllable-section grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4 border-t border-outline-variant max-w-2xl">
+            <div class="flex flex-col gap-0.5">
+              <span class="editable-text font-headline text-headline-md text-on-background tabular-nums">18,400+</span>
+              <span class="editable-text font-body text-body-sm text-on-surface-variant">Mumbai bookings</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="editable-text font-headline text-headline-md text-on-background tabular-nums">4.9 ★</span>
+              <span class="editable-text font-body text-body-sm text-on-surface-variant">Average rating</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="editable-text font-headline text-headline-md text-on-background tabular-nums">60 min</span>
+              <span class="editable-text font-body text-body-sm text-on-surface-variant">Express arrival</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Service Categories (Per-Card Owner Visibility) -->
+      <section id="sec-categories" class="controllable-section py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-6">
+          <div class="flex items-center justify-between gap-4">
+            <h2 class="editable-text font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Services</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+            <!-- Service 1 -->
+            <article class="controllable-card bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="owner-only-row flex items-center justify-between gap-2 pb-2 border-b border-outline-variant">
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" class="card-visibility-toggle rounded text-secondary focus:ring-0" checked>
+                    <span class="font-label text-label-sm text-on-surface-variant">Show to Customer</span>
+                  </label>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="editable-text font-title text-title-md text-on-surface">Electrician</h3>
+                  <span class="price-tag editable-text font-label text-label-lg text-secondary tabular-nums">₹199</span>
+                </div>
+                <p class="editable-text font-body text-body-sm text-on-surface-variant text-balance">MCB repair, wiring, fan &amp; switchboard setup</p>
+              </div>
+            </article>
+
+            <!-- Service 2 -->
+            <article class="controllable-card bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="owner-only-row flex items-center justify-between gap-2 pb-2 border-b border-outline-variant">
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" class="card-visibility-toggle rounded text-secondary focus:ring-0" checked>
+                    <span class="font-label text-label-sm text-on-surface-variant">Show to Customer</span>
+                  </label>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="editable-text font-title text-title-md text-on-surface">Plumber</h3>
+                  <span class="price-tag editable-text font-label text-label-lg text-secondary tabular-nums">₹249</span>
+                </div>
+                <p class="editable-text font-body text-body-sm text-on-surface-variant text-balance">Tap leaks, pipe fitting, drain blockage &amp; tanks</p>
+              </div>
+            </article>
+
+            <!-- Service 3 -->
+            <article class="controllable-card bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="owner-only-row flex items-center justify-between gap-2 pb-2 border-b border-outline-variant">
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" class="card-visibility-toggle rounded text-secondary focus:ring-0" checked>
+                    <span class="font-label text-label-sm text-on-surface-variant">Show to Customer</span>
+                  </label>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="editable-text font-title text-title-md text-on-surface">AC Repair</h3>
+                  <span class="price-tag editable-text font-label text-label-lg text-secondary tabular-nums">₹499</span>
+                </div>
+                <p class="editable-text font-body text-body-sm text-on-surface-variant text-balance">Foam-jet servicing, gas refill &amp; split AC install</p>
+              </div>
+            </article>
+
+            <!-- Service 4 -->
+            <article class="controllable-card bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="owner-only-row flex items-center justify-between gap-2 pb-2 border-b border-outline-variant">
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" class="card-visibility-toggle rounded text-secondary focus:ring-0">
+                    <span class="font-label text-label-sm text-on-surface-variant">Show to Customer</span>
+                  </label>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="editable-text font-title text-title-md text-on-surface">Carpenter</h3>
+                  <span class="price-tag editable-text font-label text-label-lg text-secondary tabular-nums">₹299</span>
+                </div>
+                <p class="editable-text font-body text-body-sm text-on-surface-variant text-balance">Door locks, hinges &amp; modular wardrobe fixes</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Technicians (Per-Card Owner Visibility) -->
+      <section id="sec-technicians" class="controllable-section bg-background py-12 border-y border-outline-variant">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-6">
+          <h2 class="editable-text font-headline text-headline-lg-mobile md:text-headline-lg text-on-background">Featured technicians</h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <!-- Tech 1 -->
+            <article class="controllable-card bg-surface border border-outline-variant rounded-lg p-5 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="owner-only-row flex items-center justify-between gap-2 pb-2 border-b border-outline-variant">
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" class="card-visibility-toggle rounded text-secondary focus:ring-0" checked>
+                    <span class="font-label text-label-sm text-on-surface-variant">Show to Customer</span>
+                  </label>
+                </div>
+                <div class="flex items-center gap-3.5">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAa0_0NE0yH1Lpcd6KCVzfhmGcKfgkIZ0Ccmdd1KDWerQhRAb7NtMWLRNyU0fohkbIa_rEFJhulvcmvJkL6hAFEysswHTJOrdI3No4gxHL-PL_Fm9keaUkUb-348dggaLSnE3MA5B8E5uIWaoUXpW42p-rtdirCSzNyD9vg-KwGFFOGBxpTguM-hFenosKzWsNlTys2ZzC8Lw22mBWATJ0YvjFn_dmZW44QLx1PeQdZI1TFIMd0" alt="Rajesh Kulkarni" class="w-14 h-14 rounded-full object-cover border border-outline-variant shrink-0">
+                  <div class="flex flex-col">
+                    <h3 class="editable-text font-title text-title-md text-on-surface">Rajesh Kulkarni</h3>
+                    <p class="editable-text font-body text-body-sm text-on-surface-variant">Electrician • Andheri West</p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between bg-background rounded p-3 border border-outline-variant">
+                  <span class="editable-text font-label text-label-md text-on-surface tabular-nums">4.9 ★ (412 jobs)</span>
+                  <span class="price-tag editable-text font-label text-label-lg text-secondary tabular-nums">₹249</span>
+                </div>
+              </div>
+              <button type="button" class="w-full px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-md">
+                <span class="editable-text">Book Now</span>
+              </button>
+            </article>
+
+            <!-- Tech 2 -->
+            <article class="controllable-card bg-surface border border-outline-variant rounded-lg p-5 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="owner-only-row flex items-center justify-between gap-2 pb-2 border-b border-outline-variant">
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" class="card-visibility-toggle rounded text-secondary focus:ring-0" checked>
+                    <span class="font-label text-label-sm text-on-surface-variant">Show to Customer</span>
+                  </label>
+                </div>
+                <div class="flex items-center gap-3.5">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAgflJiv1aKoPcvEHqsRN52izYzbDrIEo9OFW9px0mGQnWNqItbh2Xcz5nu8qyzqc_FHuyV5NZ2NPXg7a6lbeFIT3BoQ4sGIv4F7DwL2D8s1sW9vNVyiUTTu8EbKXqVdZnCM6kkvLDpBLu8DrT-nvo3DJx0-d8HVbVTnzPWOztFFyGMXNhXThpuTZHvGpy6UW4L3qBVJbbtSGesXZQKnTLAqSzgeuGXrYjEwXBcZv9rnek8h4Q" alt="Imran Shaikh" class="w-14 h-14 rounded-full object-cover border border-outline-variant shrink-0">
+                  <div class="flex flex-col">
+                    <h3 class="editable-text font-title text-title-md text-on-surface">Imran Shaikh</h3>
+                    <p class="editable-text font-body text-body-sm text-on-surface-variant">AC Technician • Bandra</p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between bg-background rounded p-3 border border-outline-variant">
+                  <span class="editable-text font-label text-label-md text-on-surface tabular-nums">4.9 ★ (528 jobs)</span>
+                  <span class="price-tag editable-text font-label text-label-lg text-secondary tabular-nums">₹499</span>
+                </div>
+              </div>
+              <button type="button" class="w-full px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-md">
+                <span class="editable-text">Book Now</span>
+              </button>
+            </article>
+
+            <!-- Tech 3 -->
+            <article class="controllable-card bg-surface border border-outline-variant rounded-lg p-5 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="owner-only-row flex items-center justify-between gap-2 pb-2 border-b border-outline-variant">
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input type="checkbox" class="card-visibility-toggle rounded text-secondary focus:ring-0">
+                    <span class="font-label text-label-sm text-on-surface-variant">Show to Customer</span>
+                  </label>
+                </div>
+                <div class="flex items-center gap-3.5">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCMixkee2ANDJRSIryELn9ezIxBXbTl0ZUeA5rQOeanKwW_RdPgynVltGRtVaXYkhOYGbVpOwNYxwf3LIoWeTk-Sygvyhro9a0WW3Tkpf31GGRxy2QJ7hjQPA_-NnrfrJx41AA7FxP4bSidc4E3MmHCMgM6zBIfQRalD2-Gmb_8wgcc_djMPi7aEI9ZAqJVUO0d0uLeHxmzAtk7zE57nVArpw-ZFm0ByrASMW4tNzcttab0KpY" alt="Suresh Nair" class="w-14 h-14 rounded-full object-cover border border-outline-variant shrink-0">
+                  <div class="flex flex-col">
+                    <h3 class="editable-text font-title text-title-md text-on-surface">Suresh Nair</h3>
+                    <p class="editable-text font-body text-body-sm text-on-surface-variant">Plumber • Powai</p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between bg-background rounded p-3 border border-outline-variant">
+                  <span class="editable-text font-label text-label-md text-on-surface tabular-nums">4.8 ★ (319 jobs)</span>
+                  <span class="price-tag editable-text font-label text-label-lg text-secondary tabular-nums">₹249</span>
+                </div>
+              </div>
+              <button type="button" class="w-full px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-md">
+                <span class="editable-text">Book Now</span>
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Customer Reviews -->
+      <section id="sec-reviews" class="controllable-section py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-6">
+          <h2 class="editable-text font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Customer reviews</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-3">
+              <p class="editable-text font-body text-body-md text-on-surface">&#34;Imran arrived right at 10 AM in Bandra and cleaned two split ACs cleanly. Super transparent ₹998 bill.&#34;</p>
+              <span class="editable-text font-title text-title-md text-on-surface-variant">Ananya Deshmukh • Bandra West</span>
+            </article>
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm flex flex-col gap-3">
+              <p class="editable-text font-body text-body-md text-on-surface">&#34;Booked Rajesh on FixNear and he fixed the kitchen MCB earthing issue within 45 minutes.&#34;</p>
+              <span class="editable-text font-title text-title-md text-on-surface-variant">Rohan Mehta • Powai</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="bg-background border-t border-outline-variant py-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="editable-text font-body text-body-sm text-on-surface-variant">© 2026 FixNear Technologies Pvt. Ltd. • Mumbai, India</p>
+        <span class="font-body text-body-sm text-on-surface-variant">Your Home. Our Experts. One Click Away.</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      let currentRole = 'owner';
+
+      const btnOwner = document.getElementById('btn-role-owner');
+      const btnCustomer = document.getElementById('btn-role-customer');
+      const roleStatus = document.getElementById('role-status-text');
+      const ownerBar = document.getElementById('owner-controls-bar');
+      const ownerRows = document.querySelectorAll('.owner-only-row');
+      const editableEls = document.querySelectorAll('.editable-text');
+      const sectionToggles = document.querySelectorAll('.section-toggle');
+      const cardToggles = document.querySelectorAll('.card-visibility-toggle');
+      const togglePrices = document.getElementById('toggle-prices');
+      const priceTags = document.querySelectorAll('.price-tag');
+
+      function applyVisibility() {
+        const isOwner = currentRole === 'owner';
+
+        ownerBar.classList.toggle('hidden', !isOwner);
+        ownerRows.forEach((row) => row.classList.toggle('hidden', !isOwner));
+
+        editableEls.forEach((el) => {
+          el.setAttribute('contenteditable', isOwner ? 'true' : 'false');
+          el.setAttribute('spellcheck', 'false');
+          if (isOwner) {
+            el.classList.add('focus:outline-2', 'focus:outline-primary', 'focus:rounded-sm');
+          }
+        });
+
+        sectionToggles.forEach((chk) => {
+          const sec = document.getElementById(chk.dataset.target);
+          if (!sec) return;
+          if (isOwner) {
+            sec.classList.remove('hidden');
+          } else {
+            sec.classList.toggle('hidden', !chk.checked);
+          }
+        });
+
+        cardToggles.forEach((chk) => {
+          const card = chk.closest('.controllable-card');
+          if (!card) return;
+          if (isOwner) {
+            card.classList.remove('hidden');
+            card.classList.toggle('border-dashed', !chk.checked);
+            card.classList.toggle('border-outline', !chk.checked);
+            card.classList.toggle('border-outline-variant', chk.checked);
+          } else {
+            card.classList.remove('border-dashed', 'border-outline');
+            card.classList.add('border-outline-variant');
+            card.classList.toggle('hidden', !chk.checked);
+          }
+        });
+
+        const showPrices = togglePrices.checked;
+        priceTags.forEach((tag) => {
+          if (isOwner) {
+            tag.classList.remove('hidden');
+            tag.classList.toggle('line-through', !showPrices);
+          } else {
+            tag.classList.remove('line-through');
+            tag.classList.toggle('hidden', !showPrices);
+          }
+        });
+      }
+
+      function setRole(role) {
+        currentRole = role;
+        if (role === 'owner') {
+          btnOwner.className = 'px-3.5 py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change';
+          btnCustomer.className = 'px-3.5 py-1.5 rounded-sm text-on-surface-variant hover:bg-surface font-label text-label-md transition-colors duration-state-change';
+          roleStatus.textContent = 'User 1: Owner Mode — Click any name or ₹ amount to edit, and toggle what Customers see';
+        } else {
+          btnCustomer.className = 'px-3.5 py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change';
+          btnOwner.className = 'px-3.5 py-1.5 rounded-sm text-on-surface-variant hover:bg-surface font-label text-label-md transition-colors duration-state-change';
+          roleStatus.textContent = 'User 2: Customer View — Read-only view showing only what the Owner enabled';
+        }
+        applyVisibility();
+      }
+
+      btnOwner.addEventListener('click', () => setRole('owner'));
+      btnCustomer.addEventListener('click', () => setRole('customer'));
+      sectionToggles.forEach((chk) => chk.addEventListener('change', applyVisibility));
+      cardToggles.forEach((chk) => chk.addEventListener('change', applyVisibility));
+      togglePrices.addEventListener('change', applyVisibility);
+
+      setRole('owner');
+    })();
+  </script>
+
+
+</body></html>

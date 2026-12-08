@@ -1,0 +1,787 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FixNear — Home Services Marketplace in Mumbai</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'royal-blue': '#FF4D6D',
+        'sky-blue': '#FFB3C1',
+        'accent-yellow': '#FFB3C1',
+        'primary': '#FF4D6D',
+        'on-primary': '#2B020E',
+        'primary-container': '#800F2F',
+        'on-primary-container': '#FFE5EC',
+        'secondary': '#FFB3C1',
+        'on-secondary': '#3D0514',
+        'secondary-container': '#7A1833',
+        'on-secondary-container': '#FFE5EC',
+        'tertiary': '#FFB3C1',
+        'on-tertiary': '#3D0514',
+        'tertiary-container': '#7A1833',
+        'on-tertiary-container': '#FFE5EC',
+        'background': '#590D22',
+        'on-background': '#FFF0F3',
+        'surface': '#6E132C',
+        'on-surface': '#FFF0F3',
+        'surface-container-lowest': '#47081A',
+        'surface-container-low': '#641027',
+        'surface-container': '#7A1833',
+        'surface-container-high': '#8F203E',
+        'on-surface-variant': '#FFD6DF',
+        'outline': '#FFB3C1',
+        'outline-variant': '#8F203E',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'success-container': '#14532D',
+        'on-success-container': '#DCFCE7',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'warning-container': '#78350F',
+        'on-warning-container': '#FEF3C7',
+        'error': '#FCA5A5',
+        'on-error': '#450A0A',
+        'error-container': '#7F1D1D',
+        'on-error-container': '#FEE2E2',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-40 bg-background border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        <!-- Brand + Location -->
+        <div class="flex items-center gap-6">
+          <a href="#" class="flex items-center gap-2.5 shrink-0">
+            <span class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shadow-sm">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home_repair_service</span>
+            </span>
+            <span class="font-headline text-title-lg text-on-background tracking-tight">FixNear</span>
+          </a>
+
+          <button type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded bg-surface border border-outline-variant text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-secondary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+            <span class="font-label text-label-lg text-on-surface">Mumbai &amp; All India</span>
+            <span class="material-symbols-outlined text-outline text-title-md" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+
+        <!-- Navbar Search -->
+        <div class="hidden lg:block flex-1 max-w-md">
+          <!-- COMPONENT: searchbar-standard -->
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex items-center w-full bg-surface border border-outline-variant rounded px-3.5 py-2 gap-2.5 focus-within:border-primary focus-within:bg-background transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-outline text-title-lg" aria-hidden="true">search</span>
+            <input id="nav-search" type="search" aria-label="Search home services in Mumbai" placeholder="Search AC repair, electrician, plumber..." class="w-full bg-transparent border-none p-0 font-body text-body-md text-on-surface placeholder:text-outline focus:ring-0">
+            <button type="submit" aria-label="Submit search" class="px-3 py-1 rounded-sm bg-primary text-on-primary font-label text-label-md hover:opacity-95 transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Search</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Auth Actions -->
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="#services" class="hidden md:inline-block font-label text-label-lg text-on-surface-variant hover:text-primary px-3 py-2 transition-colors duration-state-change">Services</a>
+          <a href="#technicians" class="hidden md:inline-block font-label text-label-lg text-on-surface-variant hover:text-primary px-3 py-2 transition-colors duration-state-change">Technicians</a>
+          <button data-component-id="button-secondary-compact" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-4 py-2 rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Login</span>
+          </button>
+          <button data-component-id="button-primary-compact" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg shadow-sm hover:opacity-95 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Sign Up</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Hero Section -->
+      <section class="bg-background py-12 md:py-20 border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-6 flex flex-col gap-6">
+            <div class="flex items-center gap-2 self-start px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-container">
+              <span class="material-symbols-outlined text-label-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+              <span class="font-label text-label-md">Your Home. Our Experts. One Click Away.</span>
+            </div>
+
+            <div class="flex flex-col gap-4">
+              <!-- COMPONENT: typography-display -->
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-background text-balance">Home services, made simple.</h1>
+
+              <p class="font-body text-body-lg text-on-surface-variant max-w-xl text-pretty">
+                Book trusted professionals for every corner of your home.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4 pt-1">
+              <!-- COMPONENT: button-primary -->
+              <a href="#services" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded bg-primary text-on-primary font-label text-label-lg shadow-sm hover:opacity-95 transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Explore Services</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#become-pro" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Become a Professional</span>
+              </a>
+            </div>
+
+            <!-- Quick Trust Metrics -->
+            <div class="grid grid-cols-3 gap-6 pt-4 border-t border-outline-variant max-w-lg">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-headline text-headline-md text-on-background tabular-nums">18,400+</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Mumbai bookings</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-headline text-headline-md text-on-background tabular-nums">4.9 ★</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Average rating</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-headline text-headline-md text-on-background tabular-nums">60 min</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Express arrival</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Visual -->
+          <div class="lg:col-span-6 relative">
+            <div class="rounded-lg overflow-hidden border border-outline-variant shadow-md bg-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCwGjVOqTHHPvS0lXgitHtq1Xnp4N5p_MIroievQ7LxXwXwdNJ14FSYUmeemfmhsytYajU5LLj53c-22wingQaeYjNknKy7YuzMKMKrFE_-KUxCEd-FqHlWEy64oPDlV_vitGXMPjZCUILF9a0qUc5-lHbtckSTyU716e9vLouloqIqcoovGcUCMw5KSeGi3h5tVVufotkqupHDMDlWHeRwJR9txUmSuDbLq5j4TxTAeMK9HeWW1YaS-6s" alt="Verified FixNear technician servicing a split AC in a bright Mumbai apartment" class="w-full h-[360px] md:h-[440px] object-cover">
+            </div>
+
+            <!-- Floating Proof Card -->
+            <div class="mt-4 sm:mt-0 sm:absolute sm:bottom-5 sm:left-5 bg-background border border-outline-variant rounded-md p-4 shadow-md flex items-center gap-3.5 max-w-xs">
+              <div class="w-10 h-10 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shield_person</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface">100% Aadhaar &amp; Skill Verified</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Serving Bandra, Andheri, Powai &amp; South Mumbai</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Popular Service Categories -->
+      <section id="services" class="bg-surface py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Popular service categories</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Transparent upfront pricing in ₹ with a 90-day FixNear warranty.</p>
+            </div>
+            <a href="#" class="inline-flex items-center gap-1.5 font-label text-label-lg text-secondary hover:underline shrink-0">
+              <span>View all services</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+            <!-- Category 1 -->
+            <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm hover:border-primary hover:shadow-md transition-colors duration-state-change flex flex-col justify-between gap-4">
+              <header class="flex items-center justify-between gap-3">
+                <div class="w-11 h-11 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bolt</span>
+                </div>
+                <span class="font-label text-label-md text-secondary tabular-nums" data-design-text-token="label-md">From ₹199</span>
+              </header>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Electrician</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">MCB repair, wiring, fan &amp; switchboard installation</p>
+              </div>
+            </a>
+
+            <!-- Category 2 -->
+            <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm hover:border-primary hover:shadow-md transition-colors duration-state-change flex flex-col justify-between gap-4">
+              <header class="flex items-center justify-between gap-3">
+                <div class="w-11 h-11 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">plumbing</span>
+                </div>
+                <span class="font-label text-label-md text-secondary tabular-nums" data-design-text-token="label-md">From ₹249</span>
+              </header>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Plumber</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Tap leakage, pipe fitting, drain blockage &amp; tanks</p>
+              </div>
+            </a>
+
+            <!-- Category 3 -->
+            <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm hover:border-primary hover:shadow-md transition-colors duration-state-change flex flex-col justify-between gap-4">
+              <header class="flex items-center justify-between gap-3">
+                <div class="w-11 h-11 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">ac_unit</span>
+                </div>
+                <span class="font-label text-label-md text-secondary tabular-nums" data-design-text-token="label-md">From ₹499</span>
+              </header>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">AC Repair</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Foam-jet servicing, gas refill &amp; split AC installation</p>
+              </div>
+            </a>
+
+            <!-- Category 4 -->
+            <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm hover:border-primary hover:shadow-md transition-colors duration-state-change flex flex-col justify-between gap-4">
+              <header class="flex items-center justify-between gap-3">
+                <div class="w-11 h-11 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">carpenter</span>
+                </div>
+                <span class="font-label text-label-md text-secondary tabular-nums" data-design-text-token="label-md">From ₹299</span>
+              </header>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Carpenter</h3>
+                <p class="font-body text-body-sm text-on-surface-variant text-balance" data-design-text-token="body-sm">Door locks, hinges, modular furniture &amp; wardrobes</p>
+              </div>
+            </a>
+
+            <!-- Category 5 -->
+            <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm hover:border-primary hover:shadow-md transition-colors duration-state-change flex flex-col justify-between gap-4">
+              <header class="flex items-center justify-between gap-3">
+                <div class="w-11 h-11 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">format_paint</span>
+                </div>
+                <span class="font-label text-label-md text-secondary tabular-nums" data-design-text-token="label-md">From ₹1,499</span>
+              </header>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Painting</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Room repainting, waterproofing &amp; texture finishes</p>
+              </div>
+            </a>
+
+            <!-- Category 6 -->
+            <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm hover:border-primary hover:shadow-md transition-colors duration-state-change flex flex-col justify-between gap-4">
+              <header class="flex items-center justify-between gap-3">
+                <div class="w-11 h-11 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">kitchen</span>
+                </div>
+                <span class="font-label text-label-md text-secondary tabular-nums" data-design-text-token="label-md">From ₹349</span>
+              </header>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Appliance Repair</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Washing machine, refrigerator, microwave &amp; RO service</p>
+              </div>
+            </a>
+
+            <!-- Category 7 -->
+            <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm hover:border-primary hover:shadow-md transition-colors duration-state-change flex flex-col justify-between gap-4">
+              <header class="flex items-center justify-between gap-3">
+                <div class="w-11 h-11 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">cleaning_services</span>
+                </div>
+                <span class="font-label text-label-md text-secondary tabular-nums" data-design-text-token="label-md">From ₹899</span>
+              </header>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Cleaning</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Full-home deep cleaning, kitchen &amp; bathroom sanitization</p>
+              </div>
+            </a>
+
+            <!-- Category 8 -->
+            <a href="#" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-5 shadow-sm hover:border-primary hover:shadow-md transition-colors duration-state-change flex flex-col justify-between gap-4">
+              <header class="flex items-center justify-between gap-3">
+                <div class="w-11 h-11 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">pest_control</span>
+                </div>
+                <span class="font-label text-label-md text-secondary tabular-nums" data-design-text-token="label-md">From ₹799</span>
+              </header>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Pest Control</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Odourless gel treatment for cockroaches, ants &amp; termites</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- How FixNear Works -->
+      <section class="bg-background py-16 border-y border-outline-variant">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
+          <div class="flex flex-col gap-2 max-w-2xl">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-background">How FixNear works</h2>
+            <p class="font-body text-body-md text-on-surface-variant">From discovery to doorstep completion in three transparent steps.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="flex flex-col gap-4 p-6 rounded-lg bg-surface border border-outline-variant">
+              <div class="w-12 h-12 rounded bg-primary-container text-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">checklist</span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <h3 class="font-title text-title-lg text-on-surface">1. Pick a service &amp; slot</h3>
+                <p class="font-body text-body-md text-on-surface-variant">Select your repair, view upfront ₹ rates, and choose a convenient 1-hour arrival window.</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-4 p-6 rounded-lg bg-surface border border-outline-variant">
+              <div class="w-12 h-12 rounded bg-primary-container text-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">engineering</span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <h3 class="font-title text-title-lg text-on-surface">2. Track your verified pro</h3>
+                <p class="font-body text-body-md text-on-surface-variant text-balance">Get technician details, live arrival updates, and OTP check-in at your door.</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-4 p-6 rounded-lg bg-surface border border-outline-variant">
+              <div class="w-12 h-12 rounded bg-primary-container text-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">task_alt</span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <h3 class="font-title text-title-lg text-on-surface">3. Pay after inspection</h3>
+                <p class="font-body text-body-md text-on-surface-variant">Pay via UPI, card, or cash once you&#39;re satisfied—backed by our 90-day service warranty.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Technicians -->
+      <section id="technicians" class="bg-surface py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Featured technicians in Mumbai</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Top-rated specialists with verified IDs and hundreds of completed local jobs.</p>
+            </div>
+            <a href="#" class="inline-flex items-center gap-1.5 font-label text-label-lg text-secondary hover:underline shrink-0">
+              <span>Browse all professionals</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+            <!-- Technician 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-5 shadow-sm flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-4">
+                <header class="flex items-center gap-3.5">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAa0_0NE0yH1Lpcd6KCVzfhmGcKfgkIZ0Ccmdd1KDWerQhRAb7NtMWLRNyU0fohkbIa_rEFJhulvcmvJkL6hAFEysswHTJOrdI3No4gxHL-PL_Fm9keaUkUb-348dggaLSnE3MA5B8E5uIWaoUXpW42p-rtdirCSzNyD9vg-KwGFFOGBxpTguM-hFenosKzWsNlTys2ZzC8Lw22mBWATJ0YvjFn_dmZW44QLx1PeQdZI1TFIMd0" alt="Rajesh Kulkarni" class="w-14 h-14 rounded-full object-cover border border-outline-variant shrink-0">
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Rajesh Kulkarni</h3>
+                      <span class="material-symbols-outlined text-secondary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" title="Verified Pro">verified</span>
+                    </div>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Electrician • Andheri West</p>
+                  </div>
+                </header>
+
+                <div class="flex items-center justify-between text-body-sm bg-surface rounded p-3 border border-outline-variant">
+                  <div class="flex items-center gap-1">
+                    <span class="material-symbols-outlined text-accent-yellow text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="font-label text-label-lg text-on-surface tabular-nums">4.9</span>
+                    <span class="font-body text-body-sm text-on-surface-variant tabular-nums">(412 jobs)</span>
+                  </div>
+                  <span class="font-label text-label-lg text-secondary tabular-nums">₹249</span>
+                </div>
+              </div>
+
+              <footer class="flex items-center gap-2.5 pt-1">
+                <button type="button" class="flex-1 px-3 py-2.5 rounded bg-surface-container text-on-surface font-label text-label-md hover:bg-surface-container-high transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">View Profile</span>
+                </button>
+                <button type="button" class="flex-1 px-3 py-2.5 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-95 transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">Book Now</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Technician 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-5 shadow-sm flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-4">
+                <header class="flex items-center gap-3.5">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAgflJiv1aKoPcvEHqsRN52izYzbDrIEo9OFW9px0mGQnWNqItbh2Xcz5nu8qyzqc_FHuyV5NZ2NPXg7a6lbeFIT3BoQ4sGIv4F7DwL2D8s1sW9vNVyiUTTu8EbKXqVdZnCM6kkvLDpBLu8DrT-nvo3DJx0-d8HVbVTnzPWOztFFyGMXNhXThpuTZHvGpy6UW4L3qBVJbbtSGesXZQKnTLAqSzgeuGXrYjEwXBcZv9rnek8h4Q" alt="Imran Shaikh" class="w-14 h-14 rounded-full object-cover border border-outline-variant shrink-0">
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Imran Shaikh</h3>
+                      <span class="material-symbols-outlined text-secondary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" title="Verified Pro">verified</span>
+                    </div>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">AC Technician • Bandra</p>
+                  </div>
+                </header>
+
+                <div class="flex items-center justify-between text-body-sm bg-surface rounded p-3 border border-outline-variant">
+                  <div class="flex items-center gap-1">
+                    <span class="material-symbols-outlined text-accent-yellow text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="font-label text-label-lg text-on-surface tabular-nums">4.9</span>
+                    <span class="font-body text-body-sm text-on-surface-variant tabular-nums">(528 jobs)</span>
+                  </div>
+                  <span class="font-label text-label-lg text-secondary tabular-nums">₹499</span>
+                </div>
+              </div>
+
+              <footer class="flex items-center gap-2.5 pt-1">
+                <button type="button" class="flex-1 px-3 py-2.5 rounded bg-surface-container text-on-surface font-label text-label-md hover:bg-surface-container-high transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">View Profile</span>
+                </button>
+                <button type="button" class="flex-1 px-3 py-2.5 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-95 transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">Book Now</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Technician 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-5 shadow-sm flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-4">
+                <header class="flex items-center gap-3.5">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCMixkee2ANDJRSIryELn9ezIxBXbTl0ZUeA5rQOeanKwW_RdPgynVltGRtVaXYkhOYGbVpOwNYxwf3LIoWeTk-Sygvyhro9a0WW3Tkpf31GGRxy2QJ7hjQPA_-NnrfrJx41AA7FxP4bSidc4E3MmHCMgM6zBIfQRalD2-Gmb_8wgcc_djMPi7aEI9ZAqJVUO0d0uLeHxmzAtk7zE57nVArpw-ZFm0ByrASMW4tNzcttab0KpY" alt="Suresh Nair" class="w-14 h-14 rounded-full object-cover border border-outline-variant shrink-0">
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Suresh Nair</h3>
+                      <span class="material-symbols-outlined text-secondary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" title="Verified Pro">verified</span>
+                    </div>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Plumber • Powai</p>
+                  </div>
+                </header>
+
+                <div class="flex items-center justify-between text-body-sm bg-surface rounded p-3 border border-outline-variant">
+                  <div class="flex items-center gap-1">
+                    <span class="material-symbols-outlined text-accent-yellow text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="font-label text-label-lg text-on-surface tabular-nums">4.8</span>
+                    <span class="font-body text-body-sm text-on-surface-variant tabular-nums">(319 jobs)</span>
+                  </div>
+                  <span class="font-label text-label-lg text-secondary tabular-nums">₹249</span>
+                </div>
+              </div>
+
+              <footer class="flex items-center gap-2.5 pt-1">
+                <button type="button" class="flex-1 px-3 py-2.5 rounded bg-surface-container text-on-surface font-label text-label-md hover:bg-surface-container-high transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">View Profile</span>
+                </button>
+                <button type="button" class="flex-1 px-3 py-2.5 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-95 transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">Book Now</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Technician 4 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-5 shadow-sm flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-4">
+                <header class="flex items-center gap-3.5">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAMQ1Qb6k93B8hfAQIqb60QJJjbDU57g08DGJgweYtkva23vY-NSTqqmHDa9CQqOO01UfagVt2BYJML4il4IepR6YzKaoDfhmXcKugijk06A_2T6h-pOURc_Eq64k9CQT91mDwJOEdULCug-3SrTFaYe21Wc2JxoaCQmfiWtXadXL5vSVHDgrQifmDDJfpQJwB4sHWOC9XdxmyGgSLZP30sQkO2BHuWav8kDYJ8fpKWV-Nl8yCI" alt="Vikram Jadhav" class="w-14 h-14 rounded-full object-cover border border-outline-variant shrink-0">
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Vikram Jadhav</h3>
+                      <span class="material-symbols-outlined text-secondary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" title="Verified Pro">verified</span>
+                    </div>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Appliance Pro • Dadar</p>
+                  </div>
+                </header>
+
+                <div class="flex items-center justify-between text-body-sm bg-surface rounded p-3 border border-outline-variant">
+                  <div class="flex items-center gap-1">
+                    <span class="material-symbols-outlined text-accent-yellow text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span class="font-label text-label-lg text-on-surface tabular-nums">4.9</span>
+                    <span class="font-body text-body-sm text-on-surface-variant tabular-nums">(276 jobs)</span>
+                  </div>
+                  <span class="font-label text-label-lg text-secondary tabular-nums">₹349</span>
+                </div>
+              </div>
+
+              <footer class="flex items-center gap-2.5 pt-1">
+                <button type="button" class="flex-1 px-3 py-2.5 rounded bg-surface-container text-on-surface font-label text-label-md hover:bg-surface-container-high transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">View Profile</span>
+                </button>
+                <button type="button" class="flex-1 px-3 py-2.5 rounded bg-primary text-on-primary font-label text-label-md hover:opacity-95 transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">Book Now</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why Choose FixNear -->
+      <section class="bg-background py-16 border-y border-outline-variant">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-4 flex flex-col gap-3">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-background">Why choose FixNear</h2>
+            <p class="font-body text-body-md text-on-surface-variant">Built for Mumbai apartments and independent homes that expect punctual, accountable service.</p>
+          </div>
+
+          <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="p-6 rounded-lg bg-surface border border-outline-variant flex items-start gap-4">
+              <div class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">badge</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-on-surface">Background-verified experts</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Every technician completes Aadhaar KYC, police verification, and hands-on trade testing.</p>
+              </div>
+            </div>
+
+            <div class="p-6 rounded-lg bg-surface border border-outline-variant flex items-start gap-4">
+              <div class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">currency_rupee</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-on-surface">Fixed, upfront ₹ rate card</h3>
+                <p class="font-body text-body-sm text-on-surface-variant text-balance">See inspection and spare-part estimates before booking—no haggling at your door.</p>
+              </div>
+            </div>
+
+            <div class="p-6 rounded-lg bg-surface border border-outline-variant flex items-start gap-4">
+              <div class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified_user</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-on-surface">90-day service warranty</h3>
+                <p class="font-body text-body-sm text-on-surface-variant text-balance">If the same issue returns within 90 days, we send a senior specialist at zero cost.</p>
+              </div>
+            </div>
+
+            <div class="p-6 rounded-lg bg-surface border border-outline-variant flex items-start gap-4">
+              <div class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">schedule</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-on-surface">On-time Mumbai arrival</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Hyperlocal dispatch across 24 Mumbai pincodes ensures arrival within your chosen 1-hour slot.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Customer Testimonials -->
+      <section class="bg-surface py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
+          <div class="flex flex-col gap-2">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Trusted by Mumbai households</h2>
+            <p class="font-body text-body-md text-on-surface-variant text-balance">Verified reviews from recent bookings across Mumbai.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center gap-1 text-accent-yellow">
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">&#34;Imran arrived right at 10 AM in Bandra and cleaned two split ACs without leaving a drop of water on the wall. Super transparent ₹998 bill.&#34;</p>
+              </div>
+              <footer class="pt-3 border-t border-outline-variant flex items-center justify-between">
+                <span class="font-title text-title-md text-on-surface">Ananya Deshmukh</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Bandra West</span>
+              </footer>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center gap-1 text-accent-yellow">
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">&#34;Our kitchen MCB tripped late evening. Booked Rajesh on FixNear and he fixed the earthing issue within 45 minutes. Worth every rupee.&#34;</p>
+              </div>
+              <footer class="pt-3 border-t border-outline-variant flex items-center justify-between">
+                <span class="font-title text-title-md text-on-surface">Rohan Mehta</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Powai</span>
+              </footer>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-6 shadow-sm flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center gap-1 text-accent-yellow">
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">&#34;Finally a platform where you can compare technician ratings before booking. Live tracking made it easy to coordinate with our building security.&#34;</p>
+              </div>
+              <footer class="pt-3 border-t border-outline-variant flex items-center justify-between">
+                <span class="font-title text-title-md text-on-surface">Meera Iyer</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Juhu</span>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Frequently Asked Questions -->
+      <section class="bg-background py-16 border-t border-outline-variant">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+          <div class="flex flex-col gap-2 text-center">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-background">Frequently asked questions</h2>
+            <p class="font-body text-body-md text-on-surface-variant">Everything you need to know before booking your first FixNear service.</p>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <details open class="bg-surface border border-outline-variant rounded-md p-5 group">
+              <summary class="flex items-center justify-between cursor-pointer list-none font-title text-title-md text-on-surface">
+                <span>Which areas of Mumbai does FixNear cover?</span>
+                <span class="material-symbols-outlined text-outline group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </summary>
+              <p class="font-body text-body-md text-on-surface-variant pt-3">FixNear operates across South Mumbai, Bandra, Khar, Santacruz, Andheri, Juhu, Goregaon, Malad, Powai, Ghatkopar, Chembur, and Thane.</p>
+            </details>
+
+            <details class="bg-surface border border-outline-variant rounded-md p-5 group">
+              <summary class="flex items-center justify-between cursor-pointer list-none font-title text-title-md text-on-surface">
+                <span>Are inspection charges adjusted in the final bill?</span>
+                <span class="material-symbols-outlined text-outline group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </summary>
+              <p class="font-body text-body-md text-on-surface-variant pt-3">Yes. When you proceed with a repair after inspection, the ₹199–₹249 visitation fee is waived and adjusted into the final invoice.</p>
+            </details>
+
+            <details class="bg-surface border border-outline-variant rounded-md p-5 group">
+              <summary class="flex items-center justify-between cursor-pointer list-none font-title text-title-md text-on-surface">
+                <span>Can I pay in cash or via UPI after the job is done?</span>
+                <span class="material-symbols-outlined text-outline group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </summary>
+              <p class="font-body text-body-md text-on-surface-variant pt-3">Both options are available. You can pay online via UPI, cards, or net banking at checkout, or choose Cash Payment directly to the technician upon completion.</p>
+            </details>
+
+            <details class="bg-surface border border-outline-variant rounded-md p-5 group">
+              <summary class="flex items-center justify-between cursor-pointer list-none font-title text-title-md text-on-surface">
+                <span>How does the 90-day service warranty work?</span>
+                <span class="material-symbols-outlined text-outline group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </summary>
+              <p class="font-body text-body-md text-on-surface-variant pt-3">Every completed repair includes a 90-day workmanship warranty. Simply tap &#34;Report Issue&#34; on your booking in the FixNear dashboard for a free revisit.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Professional Footer -->
+    <footer class="bg-surface border-t border-outline-variant py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home_repair_service</span>
+              </span>
+              <span class="font-headline text-title-lg text-on-surface">FixNear</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">Your Home. Our Experts. One Click Away. Trusted home services across Mumbai.</p>
+          </div>
+
+          <div class="flex flex-col gap-2.5">
+            <h3 class="font-title text-title-md text-on-surface">Services</h3>
+            <a href="#" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Electrician &amp; Wiring</a>
+            <a href="#" class="font-body text-body-sm text-on-surface-variant hover:text-primary">AC Servicing &amp; Repair</a>
+            <a href="#" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Plumbing &amp; Carpentry</a>
+            <a href="#" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Deep Cleaning &amp; Pest Control</a>
+          </div>
+
+          <div class="flex flex-col gap-2.5">
+            <h3 class="font-title text-title-md text-on-surface">Mumbai Hubs</h3>
+            <span class="font-body text-body-sm text-on-surface-variant">Andheri West &amp; Juhu</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Bandra, Khar &amp; Dadar</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Powai &amp; Ghatkopar</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Lower Parel &amp; Colaba</span>
+          </div>
+
+          <div class="flex flex-col gap-2.5">
+            <h3 class="font-title text-title-md text-on-surface">Platform</h3>
+            <a href="#" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Customer Dashboard</a>
+            <a href="#" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Technician Portal</a>
+            <a href="#" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Become a Professional</a>
+            <a href="#" class="font-body text-body-sm text-on-surface-variant hover:text-primary">24/7 Support</a>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-outline-variant flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p class="font-body text-body-sm text-on-surface-variant">© 2026 FixNear Technologies Pvt. Ltd. • Mumbai, India</p>
+          <div class="flex items-center gap-6">
+            <a href="#" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Privacy Policy</a>
+            <a href="#" class="font-body text-body-sm text-on-surface-variant hover:text-primary">Terms of Service</a>
+            <a href="#" class="font-body text-body-sm text-on-surface-variant hover:text-primary">90-Day Warranty</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+  <script>
+    (function () {
+      const editableSelectors = 'h1, h2, h3, h4, p, span:not(.material-symbols-outlined), a, summary, button span';
+      document.querySelectorAll(editableSelectors).forEach((el) => {
+        if (el.children.length === 0 || (el.children.length === 1 && el.querySelector('.material-symbols-outlined'))) {
+          if (!el.classList.contains('material-symbols-outlined') && el.textContent.trim().length > 0) {
+            el.setAttribute('contenteditable', 'true');
+            el.setAttribute('spellcheck', 'false');
+            el.classList.add('focus:outline-2', 'focus:outline-primary', 'focus:rounded-sm');
+          }
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

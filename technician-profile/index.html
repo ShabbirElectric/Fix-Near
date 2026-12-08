@@ -1,0 +1,344 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FixNear — Technician Profile | Rajesh Kulkarni</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'royal-blue': '#FF4D6D',
+        'sky-blue': '#FFB3C1',
+        'accent-yellow': '#FFB3C1',
+        'primary': '#FF4D6D',
+        'on-primary': '#2B020E',
+        'primary-container': '#800F2F',
+        'on-primary-container': '#FFE5EC',
+        'secondary': '#FFB3C1',
+        'on-secondary': '#3D0514',
+        'secondary-container': '#7A1833',
+        'on-secondary-container': '#FFE5EC',
+        'tertiary': '#FFB3C1',
+        'on-tertiary': '#3D0514',
+        'tertiary-container': '#7A1833',
+        'on-tertiary-container': '#FFE5EC',
+        'background': '#590D22',
+        'on-background': '#FFF0F3',
+        'surface': '#6E132C',
+        'on-surface': '#FFF0F3',
+        'surface-container-lowest': '#47081A',
+        'surface-container-low': '#641027',
+        'surface-container': '#7A1833',
+        'surface-container-high': '#8F203E',
+        'on-surface-variant': '#FFD6DF',
+        'outline': '#FFB3C1',
+        'outline-variant': '#8F203E',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'success-container': '#14532D',
+        'on-success-container': '#DCFCE7',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'warning-container': '#78350F',
+        'on-warning-container': '#FEF3C7',
+        'error': '#FCA5A5',
+        'on-error': '#450A0A',
+        'error-container': '#7F1D1D',
+        'on-error-container': '#FEE2E2',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'DEFAULT': '14px',
+        'md': '16px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation (Shell Parity) -->
+    <header class="sticky top-0 z-40 bg-background border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-6">
+          <a href="/" class="flex items-center gap-2.5 shrink-0">
+            <span class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shadow-sm">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home_repair_service</span>
+            </span>
+            <span class="font-headline text-title-lg text-on-background tracking-tight">FixNear</span>
+          </a>
+
+          <button type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded bg-surface border border-outline-variant text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-secondary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+            <span class="font-label text-label-lg text-on-surface">Mumbai &amp; All India</span>
+            <span class="material-symbols-outlined text-outline text-title-md" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="/service-categories/" class="hidden md:inline-block font-label text-label-lg text-on-surface-variant hover:text-secondary px-3 py-2 transition-colors duration-state-change">Services</a>
+          <a href="/technician-listing/" class="hidden md:inline-block font-label text-label-lg text-secondary px-3 py-2 transition-colors duration-state-change">Technicians</a>
+          <button data-component-id="button-secondary-compact" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-4 py-2 rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Login</span>
+          </button>
+          <button data-component-id="button-primary-compact" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg shadow-sm hover:opacity-95 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Sign Up</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 bg-surface py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-body text-body-sm text-on-surface-variant">
+          <a href="/" class="hover:text-secondary">Home</a>
+          <span class="material-symbols-outlined text-label-lg text-outline" aria-hidden="true">chevron_right</span>
+          <a href="/technician-listing/" class="hover:text-secondary">Technicians</a>
+          <span class="material-symbols-outlined text-label-lg text-outline" aria-hidden="true">chevron_right</span>
+          <span class="text-on-surface font-label text-label-md">Rajesh Kulkarni</span>
+        </nav>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- Left Column: Profile Details, Skills, Services, Reviews -->
+          <div class="lg:col-span-8 flex flex-col gap-6">
+
+            <!-- Profile Header Card -->
+            <section class="bg-background border border-outline-variant rounded-lg p-6 md:p-8 flex flex-col sm:flex-row gap-6 items-start sm:items-center justify-between">
+              <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAa0_0NE0yH1Lpcd6KCVzfhmGcKfgkIZ0Ccmdd1KDWerQhRAb7NtMWLRNyU0fohkbIa_rEFJhulvcmvJkL6hAFEysswHTJOrdI3No4gxHL-PL_Fm9keaUkUb-348dggaLSnE3MA5B8E5uIWaoUXpW42p-rtdirCSzNyD9vg-KwGFFOGBxpTguM-hFenosKzWsNlTys2ZzC8Lw22mBWATJ0YvjFn_dmZW44QLx1PeQdZI1TFIMd0" alt="Rajesh Kulkarni" class="w-24 h-24 rounded-full object-cover border-2 border-primary shrink-0">
+                <div class="flex flex-col gap-2">
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <h1 class="font-headline text-headline-md text-on-background">Rajesh Kulkarni</h1>
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                      <span class="material-symbols-outlined text-label-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                      <span data-design-text-token="label-sm">Aadhaar &amp; Police Verified</span>
+                    </span>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface-variant">Master Electrician • 8 Years Experience • Mumbai, Maharashtra</p>
+                  <div class="flex flex-wrap items-center gap-4 pt-1">
+                    <div class="flex items-center gap-1">
+                      <span class="material-symbols-outlined text-secondary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                      <span class="font-label text-label-lg text-on-background tabular-nums">4.9</span>
+                      <span class="font-body text-body-sm text-on-surface-variant tabular-nums">(412 jobs completed)</span>
+                    </div>
+                    <span class="font-body text-body-sm text-on-surface-variant">Speaks: English, Hindi, Marathi</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Skills & Certifications -->
+            <section class="bg-background border border-outline-variant rounded-lg p-6 flex flex-col gap-4">
+              <h2 class="font-title text-title-lg text-on-background">Skills &amp; specializations</h2>
+              <div class="flex flex-wrap gap-2.5">
+                <span class="px-3.5 py-1.5 rounded-full bg-surface border border-outline-variant font-label text-label-md text-on-surface">MCB &amp; Distribution Board</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-surface border border-outline-variant font-label text-label-md text-on-surface">Inverter &amp; UPS Installation</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-surface border border-outline-variant font-label text-label-md text-on-surface">Three-Phase Fault Diagnosis</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-surface border border-outline-variant font-label text-label-md text-on-surface">Ceiling Fan &amp; Chandelier Setup</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-surface border border-outline-variant font-label text-label-md text-on-surface">Earthing &amp; Surge Protection</span>
+              </div>
+            </section>
+
+            <!-- Services Offered & Transparent ₹ Pricing -->
+            <section class="bg-background border border-outline-variant rounded-lg p-6 flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-4">
+                <h2 class="font-title text-title-lg text-on-background">Services offered &amp; pricing</h2>
+                <span class="font-label text-label-md text-secondary">90-Day FixNear Warranty</span>
+              </div>
+
+              <div class="flex flex-col divide-y divide-outline-variant">
+                <div class="py-4 flex items-center justify-between gap-4">
+                  <div class="flex flex-col gap-0.5">
+                    <h3 class="font-title text-title-md text-on-background">Electrical Inspection &amp; Fault Check</h3>
+                    <p class="font-body text-body-sm text-on-surface-variant">Adjusted into final bill if repair is approved • 30 mins</p>
+                  </div>
+                  <span class="font-title text-title-md text-secondary tabular-nums shrink-0">₹199</span>
+                </div>
+
+                <div class="py-4 flex items-center justify-between gap-4">
+                  <div class="flex flex-col gap-0.5">
+                    <h3 class="font-title text-title-md text-on-background">MCB / RCCB Replacement</h3>
+                    <p class="font-body text-body-sm text-on-surface-variant">Single or double-pole breaker replacement &amp; load test • 45 mins</p>
+                  </div>
+                  <span class="font-title text-title-md text-secondary tabular-nums shrink-0">₹299</span>
+                </div>
+
+                <div class="py-4 flex items-center justify-between gap-4">
+                  <div class="flex flex-col gap-0.5">
+                    <h3 class="font-title text-title-md text-on-background">Ceiling Fan Installation / Repair</h3>
+                    <p class="font-body text-body-sm text-on-surface-variant">Mounting, capacitor check, and regulator wiring • 45 mins</p>
+                  </div>
+                  <span class="font-title text-title-md text-secondary tabular-nums shrink-0">₹249</span>
+                </div>
+
+                <div class="py-4 flex items-center justify-between gap-4">
+                  <div class="flex flex-col gap-0.5">
+                    <h3 class="font-title text-title-md text-on-background">Home Inverter &amp; Battery Setup</h3>
+                    <p class="font-body text-body-sm text-on-surface-variant">Complete changeover connection &amp; backup testing • 90 mins</p>
+                  </div>
+                  <span class="font-title text-title-md text-secondary tabular-nums shrink-0">₹599</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Customer Reviews -->
+            <section class="bg-background border border-outline-variant rounded-lg p-6 flex flex-col gap-5">
+              <div class="flex items-center justify-between gap-4">
+                <h2 class="font-title text-title-lg text-on-background">Verified customer reviews</h2>
+                <span class="font-label text-label-md text-secondary tabular-nums">4.9 ★ Average</span>
+              </div>
+
+              <div class="flex flex-col gap-4">
+                <article class="p-4 rounded-md bg-surface border border-outline-variant flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-title text-title-md text-on-surface">Rohan Mehta • Powai</span>
+                    <span class="font-label text-label-md text-secondary tabular-nums">5.0 ★</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-variant">&#34;Fixed our kitchen MCB tripping issue within 45 minutes and tested the earthing load properly.&#34;</p>
+                </article>
+
+                <article class="p-4 rounded-md bg-surface border border-outline-variant flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-title text-title-md text-on-surface">Sneha Kulkarni • Andheri West</span>
+                    <span class="font-label text-label-md text-secondary tabular-nums">5.0 ★</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-variant">&#34;Very punctual, carried all spare switches, and charged the exact ₹249 rate shown on FixNear.&#34;</p>
+                </article>
+              </div>
+            </section>
+
+          </div>
+
+          <!-- Right Column: Working Hours, Service Areas & Booking CTA -->
+          <aside class="lg:col-span-4 flex flex-col gap-6">
+            <div class="bg-background border border-outline-variant rounded-lg p-6 flex flex-col gap-5 sticky top-28">
+              <div class="flex items-baseline justify-between gap-2 pb-4 border-b border-outline-variant">
+                <span class="font-body text-body-md text-on-surface-variant">Starting Visit Charge</span>
+                <span class="font-headline text-headline-md text-secondary tabular-nums">₹249</span>
+              </div>
+
+              <div class="flex flex-col gap-3">
+                <div class="flex items-start gap-3">
+                  <span class="material-symbols-outlined text-secondary text-title-lg" aria-hidden="true">schedule</span>
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-lg text-on-background">Working Hours</span>
+                    <span class="font-body text-body-sm text-on-surface-variant">Mon – Sun • 8:00 AM – 9:00 PM</span>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <span class="material-symbols-outlined text-secondary text-title-lg" aria-hidden="true">location_on</span>
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-lg text-on-background">Mumbai Service Areas</span>
+                    <span class="font-body text-body-sm text-on-surface-variant">Andheri West, Juhu, Bandra, Santacruz, Powai, Dadar</span>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <span class="material-symbols-outlined text-secondary text-title-lg" aria-hidden="true">bolt</span>
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-lg text-on-background">Next Available Slot</span>
+                    <span class="font-body text-body-sm text-on-surface-variant">Today • 2:00 PM – 3:00 PM (60-min Express)</span>
+                  </div>
+                </div>
+              </div>
+
+              <a href="/booking-flow/" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded bg-primary text-on-primary font-label text-label-lg shadow-sm hover:opacity-95 transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Book Rajesh Now</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </main>
+
+    <!-- Professional Footer (Shell Parity) -->
+    <footer class="bg-background border-t border-outline-variant py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="font-body text-body-sm text-on-surface-variant">© 2026 FixNear Technologies Pvt. Ltd. • Mumbai &amp; Pan-India Home Services</p>
+        <span class="font-body text-body-sm text-on-surface-variant">Your Home. Our Experts. One Click Away.</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const editableSelectors = 'h1, h2, h3, p, span:not(.material-symbols-outlined), a, button span';
+      document.querySelectorAll(editableSelectors).forEach((el) => {
+        if (el.children.length === 0 || (el.children.length === 1 && el.querySelector('.material-symbols-outlined'))) {
+          if (!el.classList.contains('material-symbols-outlined') && el.textContent.trim().length > 0) {
+            el.setAttribute('contenteditable', 'true');
+            el.setAttribute('spellcheck', 'false');
+            el.classList.add('focus:outline-2', 'focus:outline-primary', 'focus:rounded-sm');
+          }
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>
